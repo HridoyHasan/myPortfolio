@@ -1,9 +1,8 @@
+"use client";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import "swiper/css/pagination";
 import "swiper/css/navigation";
-import "swiper/css/autoplay"; 
-import {Autoplay, Navigation } from "swiper/modules"; 
+import { Autoplay, Navigation } from "swiper/modules";
 
 const projects = [
   {
@@ -52,38 +51,33 @@ const projects = [
 ];
 
 const ProjectSection = () => (
-  <section id="projects" className="py-20 !bg-[#f3f5f4]">
-    <h1 className="text-4xl font-bold text-center text-black mb-10">Projects</h1>
+  <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 className="text-3xl sm:text-4xl font-bold text-center text-black mb-10">
+      Projects
+    </h2>
     <Swiper
-      modules={[ Autoplay, Navigation]}
-      pagination={{ clickable: false }}
-      navigation={true} // Enable navigation arrows
-      autoplay={{ delay: 4000, disableOnInteraction: false }} 
-      spaceBetween={30}
-      slidesPerView="auto" // Show multiple slides based on screen size
-      centeredSlides={false} // Align slides from left to right
-      className="w-full"
+      modules={[Autoplay, Navigation]}
+      navigation
+      autoplay={{ delay: 4000, disableOnInteraction: false }}
+      spaceBetween={16}
+      slidesPerView={1}
+      className="projects-swiper w-full"
       breakpoints={{
-        640: {
-          slidesPerView: 1, 
-        },
-        768: {
-          slidesPerView: 2, 
-        },
-        1024: {
-          slidesPerView: 3, 
-        },
+        768: { slidesPerView: 2, spaceBetween: 24 },
+        1024: { slidesPerView: 3, spaceBetween: 30 },
       }}
     >
-      {projects.map((project, index) => (
-        <SwiperSlide key={index} className="relative max-w-sm">
+      {projects.map((project) => (
+        <SwiperSlide key={project.name} className="relative">
           <img
             src={project.image}
             alt={project.name}
-            className="w-full h-80 object-cover rounded-lg shadow-lg"
+            className="w-full h-64 sm:h-80 object-cover rounded-lg shadow-lg"
           />
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center opacity-1 transition-opacity">
-            <h2 className="text-2xl font-bold text-white mb-2">{project.name}</h2>
+          <div className="absolute inset-0 rounded-lg bg-black bg-opacity-50 flex flex-col justify-center items-center text-center px-12">
+            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+              {project.name}
+            </h3>
             <p className="text-gray-300 mb-2">Year: {project.year}</p>
             <p className="text-gray-300 mb-4">
               Built with: {project.builtWith.join(", ")}
@@ -100,7 +94,7 @@ const ProjectSection = () => (
         </SwiperSlide>
       ))}
     </Swiper>
-  </section>
+  </div>
 );
 
 export default ProjectSection;

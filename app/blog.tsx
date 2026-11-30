@@ -27,40 +27,42 @@ const blogs = [
   },
 ];
 
-const BlogItem = ({ title, summary, image, link }: any) => (
-  <div className="flex flex-col md:flex-row items-center md:items-start my-10">
+type Blog = (typeof blogs)[number];
+
+const BlogItem = ({ title, summary, image, link }: Blog) => (
+  <article className="flex flex-col md:flex-row md:items-start gap-6 md:gap-8 my-10 first:mt-0 last:mb-0">
     <div className="w-full md:w-1/2">
       <Image
         src={image}
         alt={title}
-        width={400}
-        height={200}
-        className="rounded-md shadow-lg object-cover"
+        width={800}
+        height={400}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        className="w-full h-auto max-h-80 rounded-md shadow-lg object-cover"
       />
     </div>
-    <div className="w-full md:w-1/2 md:pl-8 mt-6 md:mt-0 ">
-      <h2 className="text-3xl font-bold mb-4">{title}</h2>
-      <p className="text-gray-600 mb-4">{summary}</p>
-      <Link href={link} className="text-green-400 underline hover:text-green-600" target="_blank">
+    <div className="w-full md:w-1/2">
+      <h3 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h3>
+      <p className="text-gray-400 mb-4">{summary}</p>
+      <Link
+        href={link}
+        className="text-green-400 underline hover:text-green-600"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Read the full blog →
       </Link>
     </div>
-  </div>
+  </article>
 );
 
 export default function BlogsPage() {
   return (
-    <section className="min-h-screen py-20 px-10">
-      <h1 className="text-4xl font-bold text-center -mt-12 mb-8">Blogs</h1>
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10">Blogs</h2>
       {blogs.map((blog) => (
-        <BlogItem
-          key={blog.id}
-          title={blog.title}
-          summary={blog.summary}
-          image={blog.image}
-          link={blog.link}
-        />
+        <BlogItem key={blog.id} {...blog} />
       ))}
-    </section>
+    </div>
   );
 }

@@ -46,32 +46,32 @@ const skills = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 bg-[#f3f5f7]">
-      <div className="container mx-auto text-center">
-        <h1 className="text-4xl font-bold -mt-4 mb-8 text-black">Skills</h1>
-        {skills.map((skillCategory, index) => (
-          <div key={index} className="mb-10">
-            <h2 className="text-2xl font-semibold mb-6 text-gray-800">
-              {skillCategory.category}
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-              {skillCategory.items.map((skill, skillIndex) => (
-                <div
-                  key={skillIndex}
-                  className="skill-card bg-gray-100 p-4 rounded shadow-lg"
-                >
-                  <img
-                    src={skill.image}
-                    alt={skill.name}
-                    className="w-16 mx-auto"
-                  />
-                  <p className="mt-2 text-gray-700">{skill.name}</p>
-                </div>
-              ))}
-            </div>
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
+      <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-black">Skills</h2>
+      {skills.map((skillCategory) => (
+        <div key={skillCategory.category} className="mb-10 last:mb-0">
+          <h3 className="text-xl sm:text-2xl font-semibold mb-6 text-gray-800">
+            {skillCategory.category}
+          </h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-6">
+            {skillCategory.items.map((skill) => (
+              <div
+                key={skill.name}
+                className="skill-card flex flex-col items-center justify-center bg-gray-100 p-3 sm:p-4 rounded shadow-lg"
+              >
+                <img
+                  src={skill.image}
+                  alt={skill.name}
+                  className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
+                />
+                <p className="mt-2 text-sm sm:text-base text-gray-700 break-words">
+                  {skill.name}
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      ))}
+    </div>
   );
 }

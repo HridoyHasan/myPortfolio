@@ -1,4 +1,4 @@
-// components/experiences.tsx
+"use client";
 import { useState } from "react";
 
 const experiences = [
@@ -55,47 +55,59 @@ const experiences = [
 ];
 
 export default function ExperienceSection() {
-  const [selectedExperience, setSelectedExperience] = useState(experiences[0]);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedExperience = experiences[selectedIndex];
 
   return (
-    <section className="flex flex-col -mt-4 md:space-x-4 md:flex-row py-10">
-      {/* Left: Experience List */}
-      <div className="md:w-1/2 ml-4 -mt-4">
-        {experiences.map((experience, index) => (
-          <div
-            key={index}
-            onClick={() => setSelectedExperience(experience)} // Set the clicked experience as selected
-            className={`cursor-pointer p-4 my-4 rounded-lg hover:bg-gray-800 hover:text-white transition duration-200 ease-in-out ${
-              selectedExperience === experience
-                ? "bg-[#ffffffe0] bg-opacity-50 text-black"
-                : "bg-[#00000028] text-white"
-            }`}
-          >
-            <h3 className="text-lg font-serif font-bold">{experience.title}</h3>
-            <p className="text-sm font-serif">{experience.company}</p>
-            <p className="text-xs font-serif text-gray-500">
-              {experience.year}
-            </p>
-            <p className="text-xs font-serif font-bold mt-1">
-              {experience.description}
-            </p>
-          </div>
-        ))}
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 md:mb-10">
+        Experience
+      </h2>
+      <div className="flex flex-col gap-8 md:flex-row md:gap-0">
+        {/* Left: Experience List */}
+        <div className="flex flex-col gap-4 md:w-2/5" role="tablist" aria-orientation="vertical">
+          {experiences.map((experience, index) => {
+            const selected = index === selectedIndex;
+            return (
+              <button
+                key={experience.company}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setSelectedIndex(index)}
+                className={`w-full text-left p-4 rounded-lg transition duration-200 ease-in-out ${
+                  selected
+                    ? "bg-[#ffffffe0] text-black"
+                    : "bg-[#00000028] text-white hover:bg-gray-800"
+                }`}
+              >
+                <h3 className="text-lg font-serif font-bold">{experience.title}</h3>
+                <p className="text-sm font-serif">{experience.company}</p>
+                <p className="text-xs font-serif text-gray-500">{experience.year}</p>
+                {experience.description && (
+                  <p className="text-xs font-serif font-bold mt-1">
+                    {experience.description}
+                  </p>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="hidden md:block w-px bg-gray-400 mx-8" />
+
+        {/* Right: Responsibilities */}
+        <div className="md:flex-1 min-w-0" role="tabpanel">
+          <h3 className="text-xl font-bold mb-4">{selectedExperience.title}</h3>
+          <p className="text-sm mb-2">{selectedExperience.company}</p>
+          <p className="text-sm mb-4 text-gray-400">{selectedExperience.year}</p>
+          <ul className="list-disc pl-5 space-y-2">
+            {selectedExperience.responsibilities.map((responsibility) => (
+              <li key={responsibility}>{responsibility}</li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div className="hidden md:block w-px bg-gray-400 h-auto mx-4"></div>
-      {/* Right: Responsibilities */}
-      <div className="md:w-1/9 bg-gray-transparent text-white">
-        <h3 className="text-xl font-bold mb-4">{selectedExperience.title}</h3>
-        <p className="text-sm mb-2">{selectedExperience.company}</p>
-        <p className="text-sm mb-4">{selectedExperience.year}</p>
-        <ul className="list-disc list-inside">
-          {selectedExperience.responsibilities.map((responsibility, index) => (
-            <li key={index} className="mb-2">
-              {responsibility}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    </div>
   );
 }
